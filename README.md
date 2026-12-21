@@ -2,6 +2,8 @@
 
 Nova Desktop is a Linux-based live desktop created by Weston Hyde with help from OpenAI Codex. It combines Debian 13, Xfce, a Nova application collection and a local AI assistant.
 
+![Nova Desktop 0.6 welcome screen](docs/Nova-Desktop-0.6-preview.png)
+
 ## Version 0.6
 
 New in 0.6
@@ -56,5 +58,7 @@ Backup skips symbolic links and leaves existing files alone. Clipboard capture i
 - `docs/` contains visual material.
 
 The 0.2 base ISO is available from the [base release](https://github.com/discordweston-debug/Nova-Desktop/releases/tag/v0.2-base). Build on Linux or WSL with root access, internet, xorriso, squashfs-tools, curl and Python 3. See [build instructions](build/README.md).
+
+For future versions, see the [release checklist](docs/RELEASING.md).
 
 Debian, Xfce, llama.cpp, Qwen and other included components retain their respective licenses. Nova source licensing has not yet been selected.
