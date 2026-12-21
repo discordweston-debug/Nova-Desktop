@@ -39,7 +39,7 @@ chroot "$R" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-r
   freedoom crispy-doom python3-cairo python3-gi-cairo gir1.2-gtksource-4 \
   gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good gstreamer1.0-libav ristretto xarchiver pavucontrol evince \
-  gstreamer1.0-pulseaudio gstreamer1.0-alsa pulseaudio gstreamer1.0-x gstreamer1.0-gtk3 gstreamer1.0-tools
+  gstreamer1.0-pulseaudio gstreamer1.0-alsa pulseaudio gstreamer1.0-x gstreamer1.0-gtk3 gstreamer1.0-tools thunderbird foliate
 curl -fL --retry 3 https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/b4514 -o "$WORK/llama.tar.gz"
 curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf?download=true' -o "$WORK/model.gguf"
 mkdir -p "$E/tmp/llama"
@@ -48,7 +48,7 @@ chroot "$E" cmake -S /tmp/llama -B /tmp/llama/build -DCMAKE_BUILD_TYPE=Release \
   -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX=OFF -DGGML_AVX2=OFF \
   -DGGML_FMA=OFF -DGGML_F16C=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_SERVER=ON
 chroot "$E" cmake --build /tmp/llama/build --target llama-server -j 4
-for version in 0.3 0.4 0.5 0.6; do
+for version in 0.3 0.4 0.5 0.6 0.7; do
   cp -R "$ROOTDIR/versions/$version/overlay/." "$R/"
 done
 mkdir -p "$R/usr/local/lib/nova" "$R/usr/share/nova/models" "$R/usr/share/doc/nova"
@@ -59,19 +59,19 @@ cp "$R/usr/share/common-licenses/Apache-2.0" "$R/usr/share/doc/nova/Qwen-Apache-
 find "$R/usr/local/bin" -maxdepth 1 -name 'nova-*' -exec chmod 755 {} +
 chmod 755 "$R/usr/local/lib/nova/llama-server" "$R/usr/local/libexec/nova-package"
 find "$R/etc/skel/Desktop" -name '*.desktop' -exec chmod 755 {} +
-printf 'Nova Desktop 0.6\nBased on Debian 13\n' > "$R/etc/nova-release"
+printf 'Nova Desktop 0.7\nBased on Debian 13\n' > "$R/etc/nova-release"
 chroot "$R" apt-get clean
 rm -f "$R/usr/sbin/policy-rc.d"
 : > "$R/var/log/apt/history.log"
 cleanup_mounts
 trap - EXIT
 mksquashfs "$R" "$WORK/filesystem.squashfs" -noappend -no-progress -comp zstd -Xcompression-level 10 -processors 4
-sed -i 's/Live system (amd64)/Nova Desktop 0.6 (live)/' "$WORK/grub.cfg"
-xorriso -indev "$BASEISO" -outdev "$WORK/Nova-Desktop-0.6.img" -boot_image any replay -padding 0 -overwrite on \
+sed -i 's/Live system (amd64)/Nova Desktop 0.7 (live)/' "$WORK/grub.cfg"
+xorriso -indev "$BASEISO" -outdev "$WORK/Nova-Desktop-0.7.img" -boot_image any replay -padding 0 -overwrite on \
   -map "$WORK/filesystem.squashfs" /live/filesystem.squashfs \
   -map "$WORK/grub.cfg" /boot/grub/grub.cfg \
   -map "$ROOTDIR/versions/0.3/grub/config.cfg" /boot/grub/config.cfg \
   -mkdir /boot/grub/fonts -- -map "$WORK/unicode.pf2" /boot/grub/fonts/unicode.pf2 \
   -map "$ROOTDIR/versions/0.3/grub" /boot/grub/nova -commit -end
-python3 "$ROOTDIR/build/finalize.py" "$WORK/Nova-Desktop-0.6.img"
-sha256sum "$WORK/Nova-Desktop-0.6.img"
+python3 "$ROOTDIR/build/finalize.py" "$WORK/Nova-Desktop-0.7.img"
+sha256sum "$WORK/Nova-Desktop-0.7.img"

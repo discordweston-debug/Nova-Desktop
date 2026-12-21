@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Gallery
+Exec=/usr/local/bin/nova-tools gallery
+Icon=/usr/share/nova/icons/gallery.svg
+Categories=Graphics;Viewer;
+Terminal=false

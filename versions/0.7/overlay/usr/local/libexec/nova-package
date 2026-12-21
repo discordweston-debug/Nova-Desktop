@@ -1,0 +1,33 @@
+#!/usr/bin/python3
+import os
+import subprocess
+import sys
+sys.path.insert(0, "/usr/local/lib/nova")
+from catalog import CATALOG
+
+args = sys.argv[1:]
+if args == ["refresh"]:
+    command = ["/usr/bin/apt-get", "update"]
+elif args == ["upgrade"]:
+    command = ["/usr/bin/apt-get", "-y", "upgrade"]
+elif len(args) == 2 and args[0] == "install" and args[1] in CATALOG:
+    if os.geteuid() != 0:
+        raise SystemExit("Administrator access is required")
+    subprocess.run(["/usr/bin/apt-get", "update"], check=True)
+    command = ["/usr/bin/apt-get", "-y", "install", args[1]]
+elif len(args) == 2 and args[0] == "remove" and args[1] in CATALOG:
+    if os.geteuid() != 0:
+        raise SystemExit("Administrator access is required")
+    preview = subprocess.run(["/usr/bin/apt-get", "-s", "remove", args[1]],
+                             capture_output=True, text=True, check=True)
+    removed = [line.split()[1].split(":")[0] for line in preview.stdout.splitlines()
+               if line.startswith("Remv ")]
+    if any(package != args[1] for package in removed):
+        raise SystemExit("Other installed packages depend on this app. Removal stopped.")
+    command = ["/usr/bin/apt-get", "-y", "remove", args[1]]
+else:
+    raise SystemExit("Unknown catalog action")
+if os.geteuid() != 0:
+    raise SystemExit("Administrator access is required")
+os.environ["DEBIAN_FRONTEND"] = "noninteractive"
+os.execv(command[0], command)

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Mail
+Exec=/usr/local/bin/nova-tools mail
+Icon=/usr/share/nova/icons/mail.svg
+Categories=Network;Email;
+Terminal=false

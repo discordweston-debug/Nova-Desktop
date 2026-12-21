@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Reader
+Exec=/usr/local/bin/nova-tools reader
+Icon=/usr/share/nova/icons/reader.svg
+Categories=Office;Viewer;
+Terminal=false

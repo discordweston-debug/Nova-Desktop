@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Vault
+Exec=/usr/local/bin/nova-tools vault
+Icon=/usr/share/nova/icons/vault.svg
+Categories=Utility;
+Terminal=false

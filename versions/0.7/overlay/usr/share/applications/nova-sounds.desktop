@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Sounds
+Exec=/usr/local/bin/nova-tools sounds
+Icon=/usr/share/nova/icons/sounds.svg
+Categories=AudioVideo;Audio;
+Terminal=false

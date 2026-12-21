@@ -6,7 +6,7 @@ source = Path(sys.argv[1])
 destination = Path(sys.argv[2])
 destination.mkdir(parents=True, exist_ok=True)
 digest = hashlib.sha256()
-part_size = 1_200_000_000
+part_size = 1_400_000_000
 with source.open("rb") as original:
     part = 0
     while original.tell() < source.stat().st_size:

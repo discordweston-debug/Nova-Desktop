@@ -1,3 +1,15 @@
+Nova Desktop 0.7
+================
+  Nova Mail - Open Thunderbird or compose a message.
+  Nova Vault - Collect, open and export local file copies. Files are not encrypted.
+  Nova Reader - Read text, PDF and EPUB documents.
+  Nova Gallery - Browse picture thumbnails and preview images.
+  Nova Sounds - Choose startup and Assist notification sounds.
+  Nova Store - Browse 39 curated apps by category, search, view installed apps,
+  install and remove supported applications.
+  Nova Assist - Correct the bundled model path and fall back when a saved model
+  is missing. The bundled model is Qwen 2.5 0.5B.
+  Nova Hub and Control Center - Open the new apps.
 Nova Desktop 0.6
 ================
   Nova Backup - Copy folders to a new backup or restore a backup to a new folder.
