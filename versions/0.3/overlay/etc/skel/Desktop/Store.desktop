@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Store
+Exec=/usr/local/bin/nova-store
+Icon=system-software-install
+Terminal=false

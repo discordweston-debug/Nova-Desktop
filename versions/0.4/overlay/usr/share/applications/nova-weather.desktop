@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Weather
+Exec=/usr/local/bin/nova-tools weather
+Icon=/usr/share/nova/icons/weather.svg
+Categories=Utility;
+Terminal=false

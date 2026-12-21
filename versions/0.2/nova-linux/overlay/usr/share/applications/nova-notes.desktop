@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Notes
+Comment=Edit your local notes
+Exec=/usr/local/bin/nova-notes
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;

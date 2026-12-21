@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Help
+Exec=/usr/local/bin/nova-tools help
+Icon=/usr/share/nova/icons/help.svg
+Categories=Education;Utility;
+Terminal=false

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Control Center
+Exec=/usr/local/bin/nova-tools control
+Icon=/usr/share/nova/icons/control.svg
+Categories=Settings;
+Terminal=false

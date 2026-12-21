@@ -1,0 +1,7 @@
+build-work/
+*.img
+*.img.part*
+*.iso
+*.gguf
+__pycache__/
+*.pyc

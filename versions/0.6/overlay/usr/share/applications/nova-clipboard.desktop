@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Clipboard
+Exec=/usr/local/bin/nova-tools clipboard
+Icon=/usr/share/nova/icons/clipboard.svg
+Categories=Utility;
+Terminal=false

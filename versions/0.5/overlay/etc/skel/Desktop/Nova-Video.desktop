@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Video
+Exec=/usr/local/bin/nova-tools video
+Icon=/usr/share/nova/icons/video.svg
+Categories=AudioVideo;Video;
+Terminal=false

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Notes
+Exec=/usr/local/bin/nova-notes
+Icon=accessories-text-editor
+Terminal=false

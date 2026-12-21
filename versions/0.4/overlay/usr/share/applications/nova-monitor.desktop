@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova System Monitor
+Exec=/usr/local/bin/nova-tools monitor
+Icon=/usr/share/nova/icons/monitor.svg
+Categories=System;
+Terminal=false

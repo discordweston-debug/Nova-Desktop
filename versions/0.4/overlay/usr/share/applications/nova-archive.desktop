@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Archive
+Exec=/usr/local/bin/nova-tools archive
+Icon=/usr/share/nova/icons/archive.svg
+Categories=Utility;
+Terminal=false

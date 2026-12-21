@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova User Profile
+Exec=/usr/local/bin/nova-tools profile
+Icon=/usr/share/nova/icons/profile.svg
+Categories=Settings;
+Terminal=false

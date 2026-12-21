@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Assist
+Exec=/usr/local/bin/nova-assist
+Icon=/usr/share/nova/nova-mark.svg
+Terminal=false

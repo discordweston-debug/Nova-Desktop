@@ -1,0 +1,5 @@
+#!/bin/sh
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/nova"
+mkdir -p "$dir"
+touch "$dir/notes.txt"
+exec mousepad "$dir/notes.txt"

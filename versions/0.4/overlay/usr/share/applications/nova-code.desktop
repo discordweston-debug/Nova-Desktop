@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Code
+Exec=/usr/local/bin/nova-tools code
+Icon=/usr/share/nova/icons/code.svg
+Categories=Development;IDE;
+Terminal=false

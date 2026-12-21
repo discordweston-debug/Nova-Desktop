@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Studio
+Exec=/usr/local/bin/nova-tools studio
+Icon=/usr/share/nova/icons/studio.svg
+Categories=Graphics;
+Terminal=false

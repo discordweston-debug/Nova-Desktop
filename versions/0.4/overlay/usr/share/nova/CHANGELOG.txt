@@ -1,0 +1,26 @@
+Nova Desktop 0.4
+================
+New applications
+  Nova System Monitor - CPU, memory, disk and process information.
+  Nova Studio - Draw, undo and save PNG artwork.
+  Nova Music - Play local audio files with a playlist and volume control.
+  Nova Weather - Current conditions and five-day city forecasts.
+  Nova Capture - Take desktop screenshots with an optional delay.
+  Nova Archive - Create ZIPs and extract ZIP or TAR archives.
+  Nova Code - Edit source files with syntax highlighting.
+  Nova Doom - Play the two Freedoom campaigns with Crispy Doom.
+  Nova Hub - Open the new tools from one window.
+  Nova Update Log - View Nova releases and package history.
+
+Also included
+  Ristretto image viewer, Xarchiver, Evince PDF viewer and PulseAudio Volume Control.
+  More applications in Nova Store.
+
+Nova Desktop 0.3
+================
+Local Nova Assist AI, Nova Store, six backgrounds, a GRUB logo animation
+and the About Nova screen.
+
+Nova Desktop 0.2
+================
+First Linux desktop with browser, terminal, notes, setup and GRUB.

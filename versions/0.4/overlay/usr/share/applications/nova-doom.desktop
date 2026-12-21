@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Doom
+Exec=/usr/local/bin/nova-doom
+Icon=/usr/share/nova/icons/doom.svg
+Categories=Game;
+Terminal=false

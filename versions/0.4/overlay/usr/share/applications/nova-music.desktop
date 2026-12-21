@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Music
+Exec=/usr/local/bin/nova-tools music
+Icon=/usr/share/nova/icons/music.svg
+Categories=AudioVideo;Audio;
+Terminal=false

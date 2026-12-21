@@ -1,0 +1,143 @@
+#!/usr/bin/python3
+import subprocess
+import sys
+import threading
+from pathlib import Path
+sys.path.insert(0, "/usr/local/lib/nova")
+from catalog import CATALOG
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, GLib
+
+
+def installed(package):
+    p = subprocess.run(["dpkg-query", "-W", "-f=${Status}", package],
+                       capture_output=True, text=True)
+    return p.returncode == 0 and p.stdout == "install ok installed"
+
+
+class Store(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="Nova Store")
+        self.set_default_size(600, 530)
+        self.set_border_width(14)
+        self.busy = False
+        self.buttons = {}
+        self.connect("destroy", lambda _: Gtk.main_quit())
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.add(box)
+        heading = Gtk.Label()
+        heading.set_markup("<span size='x-large' weight='bold'>Nova Store</span>")
+        heading.set_xalign(0)
+        box.pack_start(heading, False, False, 0)
+        sub = Gtk.Label(label="Apps from the Debian repository")
+        sub.set_xalign(0)
+        box.pack_start(sub, False, False, 0)
+        self.search = Gtk.SearchEntry(placeholder_text="Search apps")
+        self.search.connect("search-changed", self.filter)
+        box.pack_start(self.search, False, False, 0)
+        scroll = Gtk.ScrolledWindow()
+        self.list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        self.list.set_filter_func(self.matches)
+        scroll.add(self.list)
+        box.pack_start(scroll, True, True, 0)
+        for package, (name, description, icon) in CATALOG.items():
+            row = Gtk.ListBoxRow()
+            row.package = package
+            line = Gtk.Box(spacing=12)
+            line.set_border_width(8)
+            row.add(line)
+            line.pack_start(Gtk.Image.new_from_icon_name(icon, Gtk.IconSize.DIALOG), False, False, 0)
+            labels = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+            label = Gtk.Label()
+            label.set_markup("<b>" + GLib.markup_escape_text(name) + "</b>")
+            label.set_xalign(0)
+            labels.pack_start(label, False, False, 0)
+            detail = Gtk.Label(label=description)
+            detail.set_xalign(0)
+            labels.pack_start(detail, False, False, 0)
+            line.pack_start(labels, True, True, 0)
+            button = Gtk.Button(label="Installed" if installed(package) else "Install")
+            button.set_sensitive(not installed(package))
+            button.connect("clicked", self.install, package)
+            self.buttons[package] = button
+            line.pack_end(button, False, False, 0)
+            self.list.add(row)
+        self.status = Gtk.Label(label="Internet and administrator access are needed to install apps.")
+        self.status.set_xalign(0)
+        self.status.set_line_wrap(True)
+        box.pack_start(self.status, False, False, 0)
+        self.refresh = Gtk.Button(label="Refresh app lists")
+        self.refresh.connect("clicked", lambda _: self.run_action(["refresh"]))
+        actions = Gtk.Box(spacing=8)
+        actions.pack_start(self.refresh, True, True, 0)
+        self.upgrade = Gtk.Button(label="Install system updates")
+        self.upgrade.set_sensitive("boot=live" not in Path("/proc/cmdline").read_text().split())
+        self.upgrade.connect("clicked", self.confirm_upgrade)
+        actions.pack_start(self.upgrade, True, True, 0)
+        box.pack_start(actions, False, False, 0)
+        self.show_all()
+
+    def confirm_upgrade(self, _):
+        dialog = Gtk.MessageDialog(transient_for=self, modal=True,
+                                   message_type=Gtk.MessageType.QUESTION,
+                                   buttons=Gtk.ButtonsType.OK_CANCEL,
+                                   text="Install available system updates? Refresh app lists first.")
+        result = dialog.run()
+        dialog.destroy()
+        if result == Gtk.ResponseType.OK:
+            self.run_action(["upgrade"])
+
+    def matches(self, row):
+        query = self.search.get_text().lower().strip()
+        return query in " ".join((row.package, *CATALOG[row.package][:2])).lower()
+
+    def filter(self, _):
+        self.list.invalidate_filter()
+
+    def install(self, _, package):
+        dialog = Gtk.MessageDialog(transient_for=self, modal=True,
+                                   message_type=Gtk.MessageType.QUESTION,
+                                   buttons=Gtk.ButtonsType.OK_CANCEL,
+                                   text="Install " + CATALOG[package][0] + "?")
+        result = dialog.run()
+        dialog.destroy()
+        if result == Gtk.ResponseType.OK:
+            self.run_action(["install", package])
+
+    def run_action(self, args):
+        if self.busy:
+            return
+        self.busy = True
+        self.refresh.set_sensitive(False)
+        self.upgrade.set_sensitive(False)
+        for button in self.buttons.values():
+            button.set_sensitive(False)
+        self.status.set_text("Working. Complete the administrator prompt if shown.")
+        def worker():
+            try:
+                can_sudo = subprocess.run(["sudo", "-n", "true"], capture_output=True).returncode == 0
+                elevate = ["sudo", "-n"] if can_sudo else ["pkexec"]
+                command = [*elevate, "/usr/local/libexec/nova-package", *args]
+                result = subprocess.run(command, capture_output=True, text=True)
+                message = "Done." if result.returncode == 0 else "Action failed or was canceled. " + (result.stderr or result.stdout)[-250:]
+            except OSError as error:
+                message = str(error)
+            GLib.idle_add(self.finished, message)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def finished(self, message):
+        self.busy = False
+        self.status.set_text(message)
+        self.refresh.set_sensitive(True)
+        self.upgrade.set_sensitive("boot=live" not in Path("/proc/cmdline").read_text().split())
+        for package, button in self.buttons.items():
+            present = installed(package)
+            button.set_label("Installed" if present else "Install")
+            button.set_sensitive(not present)
+        return False
+
+
+Store()
+Gtk.main()

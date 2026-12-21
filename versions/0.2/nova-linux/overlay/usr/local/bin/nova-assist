@@ -1,0 +1,123 @@
+#!/usr/bin/python3
+import ast
+import datetime
+import os
+import operator
+import re
+import subprocess
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+
+NOTES = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "nova/notes.txt"
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+       ast.Div: operator.truediv}
+APPS = {"browser": ["firefox-esr"], "terminal": ["xfce4-terminal"],
+        "files": ["thunar"], "notes": ["/usr/local/bin/nova-notes"],
+        "calculator": ["galculator"], "setup": ["/usr/local/bin/nova-setup"]}
+
+
+def calculate(text):
+    if not re.fullmatch(r"[\d\s.+*/()-]{1,60}", text):
+        return None
+    try:
+        tree = ast.parse(text, mode="eval")
+        def visit(node, depth=0):
+            if depth > 8:
+                raise ValueError()
+            if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+                value = node.value
+            elif isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+                value = -visit(node.operand, depth + 1)
+            elif isinstance(node, ast.BinOp) and type(node.op) in OPS:
+                value = OPS[type(node.op)](visit(node.left, depth + 1), visit(node.right, depth + 1))
+            else:
+                raise ValueError()
+            if abs(value) > 10**12:
+                raise ValueError()
+            return value
+        return str(visit(tree.body))
+    except (ValueError, SyntaxError, ZeroDivisionError, OverflowError):
+        return "I couldn't calculate that expression."
+
+
+def answer(text):
+    low = text.lower().strip()
+    expression = re.sub(r"^(what is|calculate|calc)\s+", "", low).rstrip("?").strip()
+    result = calculate(expression)
+    if result is not None:
+        return "Result: " + result
+    if low in ("help", "what can you do"):
+        return "Try: calculate 12 + 34, time, date, remember TEXT, notes, or open browser."
+    if low in ("time", "what time is it"):
+        return datetime.datetime.now().strftime("Time: %H:%M:%S")
+    if low in ("date", "today"):
+        return datetime.date.today().strftime("Date: %A, %B %d, %Y")
+    if low.startswith("remember "):
+        NOTES.parent.mkdir(parents=True, exist_ok=True)
+        with NOTES.open("a", encoding="utf-8") as file:
+            file.write(text.strip()[9:] + "\n")
+        return "Saved to Nova Notes."
+    if low in ("notes", "read notes"):
+        return NOTES.read_text(encoding="utf-8") if NOTES.exists() else "Your notes are empty."
+    if low.startswith("open ") and low[5:] in APPS:
+        subprocess.Popen(APPS[low[5:]])
+        return "Opened " + low[5:] + "."
+    if low.startswith("count words "):
+        return "Word count: " + str(len(text[12:].split()))
+    if low in ("hello", "hi"):
+        return "Hello! I can calculate, save notes, and open apps."
+    return "I'm a local command assistant. Type help to see what I can do."
+
+
+class Assist(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="Nova Assist")
+        self.set_default_size(520, 420)
+        self.connect("destroy", Gtk.main_quit)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        box.set_border_width(14)
+        self.add(box)
+        title = Gtk.Label(label="Nova Assist · Local helper")
+        title.set_xalign(0)
+        box.pack_start(title, False, False, 0)
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
+        self.view = Gtk.TextView()
+        self.view.set_editable(False)
+        self.view.set_wrap_mode(2)
+        self.view.set_left_margin(10)
+        self.view.set_top_margin(10)
+        scroll.add(self.view)
+        box.pack_start(scroll, True, True, 0)
+        self.buf = self.view.get_buffer()
+        self.add_line("Nova", "Type help to see available commands.")
+        entry = Gtk.Entry()
+        entry.set_placeholder_text("Ask Nova…")
+        entry.connect("activate", self.submit)
+        box.pack_start(entry, False, False, 0)
+        self.show_all()
+        entry.grab_focus()
+
+    def add_line(self, speaker, message):
+        self.buf.insert(self.buf.get_end_iter(), speaker + ": " + message + "\n\n")
+        self.view.scroll_to_iter(self.buf.get_end_iter(), 0, False, 0, 0)
+
+    def submit(self, entry):
+        text = entry.get_text().strip()
+        if not text:
+            return
+        entry.set_text("")
+        self.add_line("You", text)
+        try:
+            response = answer(text)
+        except OSError as error:
+            response = "Couldn't open or save that item: " + str(error)
+        self.add_line("Nova", response)
+
+
+if __name__ == "__main__":
+    Assist()
+    Gtk.main()

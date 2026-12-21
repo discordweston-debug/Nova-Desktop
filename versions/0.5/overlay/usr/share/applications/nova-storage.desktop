@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Storage
+Exec=/usr/local/bin/nova-tools storage
+Icon=/usr/share/nova/icons/storage.svg
+Categories=System;
+Terminal=false

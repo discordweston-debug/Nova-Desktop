@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Setup
+Comment=Choose desktop appearance and startup options
+Exec=/usr/local/bin/nova-setup
+Icon=/usr/share/nova/nova-mark.svg
+Terminal=false
+Categories=Settings;DesktopSettings;

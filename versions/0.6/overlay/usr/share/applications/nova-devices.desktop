@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Devices
+Exec=/usr/local/bin/nova-tools devices
+Icon=/usr/share/nova/icons/devices.svg
+Categories=System;
+Terminal=false

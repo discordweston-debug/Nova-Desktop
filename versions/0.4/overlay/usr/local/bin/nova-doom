@@ -1,0 +1,25 @@
+#!/usr/bin/python3
+import os
+import subprocess
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+
+dialog = Gtk.Dialog(title="Nova Doom")
+dialog.set_border_width(16)
+dialog.add_buttons("Cancel", Gtk.ResponseType.CANCEL, "Play", Gtk.ResponseType.OK)
+box = dialog.get_content_area()
+box.set_spacing(10)
+box.pack_start(Gtk.Label(label="Choose a Freedoom campaign"), False, False, 0)
+choice = Gtk.ComboBoxText()
+choice.append_text("Phase 1")
+choice.append_text("Phase 2")
+choice.set_active(0)
+box.pack_start(choice, False, False, 0)
+dialog.show_all()
+result = dialog.run()
+phase = choice.get_active() + 1
+dialog.destroy()
+if result == Gtk.ResponseType.OK:
+    os.execv("/usr/games/crispy-doom", ["/usr/games/crispy-doom", "-iwad",
+             f"/usr/share/games/doom/freedoom{phase}.wad"])

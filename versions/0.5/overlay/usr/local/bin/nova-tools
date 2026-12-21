@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+import sys
+import importlib
+sys.path.insert(0, "/usr/local/lib/nova")
+from tools_common import Gtk
+
+TOOLS = {"monitor":"monitor", "studio":"studio", "music":"music", "weather":"weather",
+         "capture":"capture", "archive":"archive", "code":"code_editor", "updates":"updates",
+         "hub":"hub", "control":"control", "boot":"boot", "recovery":"recovery",
+         "profile":"profile", "tasks":"tasks", "storage":"storage", "network":"network",
+         "recorder":"recorder", "video":"video", "help":"help_docs", "update-manager":"update_manager"}
+if len(sys.argv) != 2 or sys.argv[1] not in TOOLS:
+    raise SystemExit("Choose a Nova tool.")
+window = importlib.import_module(TOOLS[sys.argv[1]]).Window()
+window.connect("destroy", Gtk.main_quit)
+window.show_all()
+Gtk.main()

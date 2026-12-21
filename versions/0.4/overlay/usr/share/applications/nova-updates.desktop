@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Update Log
+Exec=/usr/local/bin/nova-tools updates
+Icon=/usr/share/nova/icons/updates.svg
+Categories=System;
+Terminal=false

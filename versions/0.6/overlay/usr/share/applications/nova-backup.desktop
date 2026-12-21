@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Backup
+Exec=/usr/local/bin/nova-tools backup
+Icon=/usr/share/nova/icons/backup.svg
+Categories=System;Utility;
+Terminal=false

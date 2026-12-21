@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Capture
+Exec=/usr/local/bin/nova-tools capture
+Icon=/usr/share/nova/icons/capture.svg
+Categories=Graphics;
+Terminal=false

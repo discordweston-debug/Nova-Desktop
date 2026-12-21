@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Desktop startup
+Exec=/usr/local/bin/nova-setup --startup
+Terminal=false
+OnlyShowIn=XFCE;

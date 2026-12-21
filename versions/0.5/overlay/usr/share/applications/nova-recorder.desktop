@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Recorder
+Exec=/usr/local/bin/nova-tools recorder
+Icon=/usr/share/nova/icons/recorder.svg
+Categories=AudioVideo;Video;
+Terminal=false

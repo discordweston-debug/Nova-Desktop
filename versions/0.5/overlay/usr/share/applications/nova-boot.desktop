@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Boot Manager
+Exec=/usr/local/bin/nova-tools boot
+Icon=/usr/share/nova/icons/boot.svg
+Categories=System;
+Terminal=false

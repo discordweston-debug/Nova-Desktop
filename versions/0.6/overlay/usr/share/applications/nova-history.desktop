@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova History
+Exec=/usr/local/bin/nova-tools history
+Icon=/usr/share/nova/icons/history.svg
+Categories=Utility;
+Terminal=false

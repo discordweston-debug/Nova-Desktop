@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Network Status
+Exec=/usr/local/bin/nova-tools network
+Icon=/usr/share/nova/icons/network.svg
+Categories=System;
+Terminal=false

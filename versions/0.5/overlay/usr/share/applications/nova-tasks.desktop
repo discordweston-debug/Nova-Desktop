@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Task Manager
+Exec=/usr/local/bin/nova-tools tasks
+Icon=/usr/share/nova/icons/tasks.svg
+Categories=System;
+Terminal=false

@@ -1,0 +1,20 @@
+Nova Desktop 0.4 includes Debian packages and open-source components.
+
+Freedoom
+https://freedoom.github.io/
+https://sources.debian.org/src/freedoom/
+
+Crispy Doom
+https://github.com/fabiangreffrath/crispy-doom
+https://sources.debian.org/src/crispy-doom/
+
+llama.cpp
+https://github.com/ggml-org/llama.cpp
+
+Qwen 2.5
+https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF
+
+Weather forecasts
+https://open-meteo.com/
+
+Debian package licenses are in /usr/share/doc/<package>/copyright.

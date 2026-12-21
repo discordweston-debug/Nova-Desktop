@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Recovery
+Exec=/usr/local/bin/nova-tools recovery
+Icon=/usr/share/nova/icons/recovery.svg
+Categories=System;
+Terminal=false

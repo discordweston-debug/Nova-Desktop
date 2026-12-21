@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Hub
+Exec=/usr/local/bin/nova-tools hub
+Icon=/usr/share/nova/icons/hub.svg
+Categories=Utility;
+Terminal=false

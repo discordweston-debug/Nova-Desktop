@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=About Nova
+Exec=/usr/local/bin/nova-about
+Icon=/usr/share/nova/nova-mark.svg
+Terminal=false
