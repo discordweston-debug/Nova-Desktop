@@ -1,0 +1,231 @@
+#!/usr/bin/python3
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import GLib, Gtk, Gdk
+
+BASE = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "nova"
+STATE = BASE / "desktop.json"
+PALETTES = ("Dunes", "Fjord", "Ember", "Aurora", "Starlight", "Coral")
+THEMES = ("Nova Dark", "Nova Light", "Nova Classic", "Nova Neon")
+THEME_CSS = {
+    "Nova Dark": """window, dialog { background: #151b22; color: #e7edf5; }
+      button, entry, textview, treeview, notebook, menu, headerbar { background: #253342; color: #e7edf5; border-color: #40536a; }
+      button:hover { background: #34495e; } selection { background: #437ca5; color: #ffffff; }""",
+    "Nova Light": """window, dialog { background: #f4f6f9; color: #202938; }
+      button, entry, textview, treeview, notebook, menu, headerbar { background: #ffffff; color: #202938; border-color: #c9d1dc; }
+      button:hover { background: #e4eaf1; } selection { background: #80a9cd; color: #10243a; }""",
+    "Nova Classic": """window, dialog { background: #ddd8c9; color: #29281f; }
+      button, entry, textview, treeview, notebook, menu, headerbar { background: #eeeadd; color: #29281f; border-color: #8d8878; }
+      button:hover { background: #d5cfbd; } selection { background: #918265; color: #ffffff; }""",
+    "Nova Neon": """window, dialog { background: #100b20; color: #f1e8ff; }
+      button, entry, textview, treeview, notebook, menu, headerbar { background: #211638; color: #f1e8ff; border-color: #00ddeb; }
+      button:hover { background: #362052; color: #ff68df; } selection { background: #00a9b7; color: #ffffff; }""",
+}
+
+
+def load_state():
+    try:
+        data = json.loads(STATE.read_text())
+        if data.get("palette") not in PALETTES:
+            data["palette"] = "Dunes"
+        if data.get("theme") not in THEMES:
+            data["theme"] = "Nova Dark"
+        return data
+    except (OSError, ValueError, AttributeError):
+        return {"palette": "Dunes", "theme": "Nova Dark", "show_startup": True}
+
+
+def save_state(data):
+    BASE.mkdir(parents=True, exist_ok=True)
+    temp = BASE / "desktop.json.tmp"
+    temp.write_text(json.dumps(data, indent=2))
+    temp.replace(STATE)
+
+
+def apply_wallpaper(palette):
+    image = "/usr/share/nova/wallpapers/" + palette.lower() + ".svg"
+    try:
+        result = subprocess.run(
+            ["xfconf-query", "-c", "xfce4-desktop", "-l"],
+            capture_output=True, text=True, check=False
+        )
+        paths = [p for p in result.stdout.splitlines() if p.endswith("/last-image")]
+        for path in paths:
+            subprocess.run(["xfconf-query", "-c", "xfce4-desktop", "-p", path,
+                            "-s", image], check=False, capture_output=True)
+        return bool(paths)
+    except OSError:
+        return False
+
+
+def apply_theme(theme):
+    theme = theme if theme in THEME_CSS else "Nova Dark"
+    config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "gtk-3.0"
+    config.mkdir(parents=True, exist_ok=True)
+    (config / "gtk.css").write_text(THEME_CSS[theme] + "\n", encoding="utf-8")
+    provider = Gtk.CssProvider()
+    provider.load_from_data(THEME_CSS[theme].encode("utf-8"))
+    Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), provider,
+                                              Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+
+def live_session():
+    try:
+        return "boot=live" in Path("/proc/cmdline").read_text().split()
+    except OSError:
+        return False
+
+
+class Setup(Gtk.Window):
+    def __init__(self, startup):
+        super().__init__(title="Nova Desktop 0.8")
+        self.set_default_size(600, 520)
+        self.set_border_width(18)
+        self.set_position(Gtk.WindowPosition.CENTER)
+        self.connect("destroy", Gtk.main_quit)
+        self.state = load_state()
+        self.startup = startup
+        self.installable = live_session() and bool(shutil.which("calamares"))
+        self.stack = Gtk.Stack()
+        self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.add(self.stack)
+        self.make_welcome()
+        self.make_appearance()
+        self.stack.set_visible_child_name("welcome")
+        self.show_all()
+        self.stack.set_visible_child_name("welcome" if startup else "appearance")
+
+    def label(self, text, size=12, bold=False):
+        label = Gtk.Label()
+        label.set_xalign(0)
+        label.set_line_wrap(True)
+        label.set_markup("<span size='%dpt'%s>%s</span>" % (
+            size, " weight='bold'" if bold else "", GLib.markup_escape_text(text)))
+        return label
+
+    def button(self, text, callback, primary=False):
+        button = Gtk.Button(label=text)
+        button.set_size_request(-1, 38)
+        if primary:
+            button.get_style_context().add_class("nova-primary")
+        button.connect("clicked", callback)
+        return button
+
+    def make_welcome(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=13)
+        hero = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=15)
+        hero.get_style_context().add_class("nova-hero")
+        hero.set_border_width(18)
+        mark = Gtk.Image.new_from_file("/usr/share/nova/nova-mark.svg")
+        mark.set_pixel_size(56)
+        hero.pack_start(mark, False, False, 0)
+        title = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+        title.pack_start(self.label("NOVA / STARTUP", 10, True), False, False, 0)
+        title.pack_start(self.label("Nova Desktop 0.8", 24, True), False, False, 0)
+        hero.pack_start(title, True, True, 0)
+        box.pack_start(hero, False, False, 0)
+        box.pack_start(self.label("Welcome", 19, True), False, False, 0)
+        box.pack_start(self.label("Choose how to continue with your desktop.", 12), False, False, 0)
+        box.pack_start(self.button("Continue to desktop", lambda _: self.destroy(), True), False, False, 0)
+        box.pack_start(self.button("Appearance and startup options",
+                                   lambda _: self.stack.set_visible_child_name("appearance")), False, False, 0)
+        if self.installable:
+            box.pack_start(self.button("Open system installer", self.install), False, False, 0)
+        self.stack.add_named(box, "welcome")
+
+    def make_appearance(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box.pack_start(self.label("Desktop setup", 21, True), False, False, 0)
+        box.pack_start(self.label("Choose a landscape palette.", 12), False, False, 0)
+        self.radios = {}
+        group = None
+        for name in PALETTES:
+            radio = Gtk.RadioButton.new_with_label_from_widget(group, name)
+            if group is None:
+                group = radio
+            radio.set_active(name == self.state["palette"])
+            self.radios[name] = radio
+            box.pack_start(radio, False, False, 0)
+        box.pack_start(self.label("Nova theme", 13, True), False, False, 0)
+        self.theme_combo = Gtk.ComboBoxText()
+        for theme in THEMES:
+            self.theme_combo.append_text(theme)
+        self.theme_combo.set_active(THEMES.index(self.state["theme"]))
+        box.pack_start(self.theme_combo, False, False, 0)
+        self.startup_check = Gtk.CheckButton(label="Show Nova startup screen at login")
+        self.startup_check.set_active(self.state.get("show_startup", True))
+        box.pack_start(self.startup_check, False, False, 0)
+        actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        actions.pack_start(self.button("Back", lambda _: self.stack.set_visible_child_name("welcome")), True, True, 0)
+        actions.pack_start(self.button("Save settings", self.save, True), True, True, 0)
+        box.pack_end(actions, False, False, 0)
+        self.stack.add_named(box, "appearance")
+
+    def save(self, _):
+        palette = next(n for n, radio in self.radios.items() if radio.get_active())
+        theme = self.theme_combo.get_active_text() or "Nova Dark"
+        self.state = {"palette": palette, "theme": theme,
+                      "show_startup": self.startup_check.get_active()}
+        save_state(self.state)
+        apply_theme(theme)
+        if not apply_wallpaper(palette):
+            dialog = Gtk.MessageDialog(transient_for=self, modal=True,
+                                       message_type=Gtk.MessageType.INFO,
+                                       buttons=Gtk.ButtonsType.OK,
+                                       text="Settings saved. Wallpaper will apply when the desktop is ready.")
+            dialog.run()
+            dialog.destroy()
+        self.destroy()
+
+    def install(self, _):
+        try:
+            subprocess.Popen(["pkexec", "calamares"])
+        except OSError as error:
+            dialog = Gtk.MessageDialog(transient_for=self, modal=True,
+                                       message_type=Gtk.MessageType.ERROR,
+                                       buttons=Gtk.ButtonsType.OK, text=str(error))
+            dialog.run()
+            dialog.destroy()
+
+
+def main():
+    startup = "--startup" in sys.argv
+    if startup:
+        try:
+            subprocess.Popen(["/usr/local/bin/nova-play-sound", "startup"])
+        except OSError:
+            pass
+    state = load_state()
+    apply_theme(state["theme"])
+    provider = Gtk.CssProvider()
+    provider.load_from_data(b"""
+      .nova-hero { background: #214548; color: #f0eadb; border-radius: 12px; }
+      .nova-primary { background: #315f54; color: #ffffff; font-weight: bold; }
+    """)
+    Gtk.StyleContext.add_provider_for_screen(
+        Gdk.Screen.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+    def initialize_wallpaper():
+        marker = BASE / "wallpaper-initialized"
+        if not marker.exists() and apply_wallpaper(state["palette"]):
+            BASE.mkdir(parents=True, exist_ok=True)
+            marker.touch()
+        return False
+
+    GLib.timeout_add(1800, initialize_wallpaper)
+    if startup and not state.get("show_startup", True):
+        GLib.timeout_add(3000, lambda: (Gtk.main_quit(), False)[1])
+    else:
+        Setup(startup)
+    Gtk.main()
+
+
+if __name__ == "__main__":
+    main()

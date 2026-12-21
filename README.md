@@ -2,6 +2,12 @@
 
 Nova Desktop is a Linux-based live desktop created by Weston Hyde with help from OpenAI Codex. It combines Debian 13, Xfce, a Nova application collection and a local AI assistant.
 
+## Version 0.8 source
+
+Nova Desktop 0.8 adds Nova Dark, Nova Light, Nova Classic and Nova Neon themes; Nova Photos, Nova PDF, Nova Voice, Nova Clock, Nova Calendar and Nova Transfer. The new tools appear in Nova Hub, Control Center, the application menu and Nova Assist.
+
+The published bootable image is still [Nova Desktop 0.7](https://github.com/discordweston-debug/Nova-Desktop/releases/tag/v0.7); the 0.8 source is in this repository and its image must be built before there is a 0.8 download.
+
 ## Version 0.7
 
 - **Nova Mail** opens Thunderbird for email and composing messages.

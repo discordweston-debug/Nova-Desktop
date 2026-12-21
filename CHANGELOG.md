@@ -1,3 +1,14 @@
+Nova Desktop 0.8
+================
+  Nova Dark, Nova Light, Nova Classic and Nova Neon GTK themes.
+  Nova Photos previews selected local photos.
+  Nova PDF opens local PDF documents.
+  Nova Voice records microphone audio as OGG files.
+  Nova Clock displays local time and date and includes a stopwatch.
+  Nova Calendar stores local day notes.
+  Nova Transfer copies or moves files between local folders.
+  New apps appear in Nova Hub, Control Center, the application menu and Assist.
+
 Nova Desktop 0.7
 ================
   Nova Mail - Open Thunderbird or compose a message.
