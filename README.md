@@ -2,11 +2,9 @@
 
 Nova Desktop is a Linux-based live desktop created by Weston Hyde with help from OpenAI Codex. It combines Debian 13, Xfce, a Nova application collection and a local AI assistant.
 
-## Version 0.8 source
+## Version 0.8
 
 Nova Desktop 0.8 adds Nova Dark, Nova Light, Nova Classic and Nova Neon themes; Nova Photos, Nova PDF, Nova Voice, Nova Clock, Nova Calendar and Nova Transfer. The new tools appear in Nova Hub, Control Center, the application menu and Nova Assist.
-
-The published bootable image is still [Nova Desktop 0.7](https://github.com/discordweston-debug/Nova-Desktop/releases/tag/v0.7); the 0.8 source is in this repository and its image must be built before there is a 0.8 download.
 
 ## Version 0.7
 
@@ -28,23 +26,23 @@ See [CHANGELOG.md](CHANGELOG.md) for earlier releases.
 - An 8 GB or larger USB stick. Writing the image erases the selected stick.
 - A Windows computer with Rufus for writing the image, or an x86-64 virtual machine with UEFI and at least 4 GB RAM recommended.
 
-ARM Chromebooks cannot run this image. Chromebook firmware and hardware vary. Physical Chromebook hardware was not tested for 0.7.
+ARM Chromebooks cannot run this image. Chromebook firmware and hardware vary. Physical Chromebook hardware was not tested for 0.8.
 
 ## Download and boot
 
-Get both 0.7 image parts and the checksum from the [0.7 release](https://github.com/discordweston-debug/Nova-Desktop/releases/tag/v0.7). The image is split to fit GitHub's release asset size limit.
+Get both 0.8 image parts and the checksum from the [0.8 release](https://github.com/discordweston-debug/Nova-Desktop/releases/tag/v0.8). The image is split to fit GitHub's release asset size limit.
 
 In PowerShell, in the folder containing the two parts, run
 
 ```powershell
-$output = [IO.File]::Create("Nova-Desktop-0.7.img")
+$output = [IO.File]::Create("Nova-Desktop-0.8.img")
 try {
-    foreach ($part in "Nova-Desktop-0.7.img.part1", "Nova-Desktop-0.7.img.part2") {
+    foreach ($part in "Nova-Desktop-0.8.img.part1", "Nova-Desktop-0.8.img.part2") {
         $input = [IO.File]::OpenRead((Join-Path (Get-Location) $part))
         try { $input.CopyTo($output) } finally { $input.Dispose() }
     }
 } finally { $output.Dispose() }
-Get-FileHash .\Nova-Desktop-0.7.img -Algorithm SHA256
+Get-FileHash .\Nova-Desktop-0.8.img -Algorithm SHA256
 ```
 
 Compare the hash with the release checksum. In Rufus select the reconstructed image and the correct USB stick. Choose raw/DD mode if prompted. Boot using your computer's compatible USB boot method.
