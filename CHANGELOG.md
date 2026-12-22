@@ -13,6 +13,7 @@ Nova Desktop 1.0 update
 =======================
   Restored the XFCE panel supplied by the base desktop; NetworkManager starts automatically to detect Wi-Fi networks.
   Nova Store offers Sober, an unofficial Flathub Linux client for Roblox, with install, open and uninstall support.
+  Fixed Nova Setup GTK label properties so the wizard can open, and added an application menu launcher.
   The project website now describes the current 1.0 release and update.
 
 Nova Desktop 0.9 (testing)

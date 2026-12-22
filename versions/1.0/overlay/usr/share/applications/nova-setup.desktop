@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Setup
+Comment=Choose a theme and configure Nova preferences
+Exec=/usr/local/bin/nova-setup
+Icon=/usr/share/nova/nova-mark.svg
+Terminal=false
+Categories=Settings;DesktopSettings;
+StartupNotify=true
