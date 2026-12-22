@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Clock
+Exec=/usr/local/bin/nova-tools clock
+Icon=/usr/share/nova/icons/clock.svg
+Categories=Utility;Clock;
+Terminal=false

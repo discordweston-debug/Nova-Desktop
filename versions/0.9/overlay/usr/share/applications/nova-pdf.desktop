@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova PDF
+Exec=/usr/local/bin/nova-tools pdf
+Icon=/usr/share/nova/icons/pdf.svg
+Categories=Office;Viewer;
+Terminal=false

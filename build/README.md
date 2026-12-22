@@ -1,4 +1,4 @@
-# Building Nova Desktop 0.8
+# Building Nova Desktop 0.9
 
 Download the 0.2 base ISO from the base release. On Debian or Ubuntu Linux, install xorriso, squashfs-tools, curl, Python 3 and standard build tools. WSL can be used with a Linux filesystem for the build directory.
 

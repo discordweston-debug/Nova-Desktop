@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Compatibility Center
+Exec=/usr/local/bin/nova-tools compatibility
+Icon=applications-system
+Categories=System;Utility;

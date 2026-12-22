@@ -1,3 +1,10 @@
+Nova Desktop 0.9 (testing)
+==========================
+  Nova Setup 0.2 guides welcome, theme, display, user preferences and network setup.
+  Nova Compatibility Center checks RAM, CPU architecture, storage, display, network and hardware.
+  Nova Welcome Center includes release notes, tutorials, app shortcuts and documentation.
+  Nova Store catalog expands to 61 curated applications, including 26 games.
+
 Nova Desktop 0.8
 ================
   Nova Dark, Nova Light, Nova Classic and Nova Neon GTK themes.

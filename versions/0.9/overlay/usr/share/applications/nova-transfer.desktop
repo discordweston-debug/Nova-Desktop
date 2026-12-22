@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Transfer
+Exec=/usr/local/bin/nova-tools transfer
+Icon=/usr/share/nova/icons/transfer.svg
+Categories=Utility;FileTools;
+Terminal=false

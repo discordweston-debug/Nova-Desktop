@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Welcome Center
+Exec=/usr/local/bin/nova-tools welcome
+Icon=help-browser
+Categories=Utility;
