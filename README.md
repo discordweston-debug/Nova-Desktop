@@ -4,7 +4,7 @@ Nova Desktop is a Linux-based live desktop created by Weston Hyde with help from
 
 ## Version 1.0 (full release)
 
-Nova 1.0 includes an animated Nova login welcome, a first-run wizard, a polished desktop panel, custom system tones, a larger Store with screenshot links and install progress, update and uninstall actions, and a refreshed Weather app with Fahrenheit, automatic approximate location, current/hourly/7-day forecasts, US alerts and a movable RainViewer radar. Minecraft opens the official Linux launcher download page. Roblox opens its website because Linux game clients are not supported.
+Nova 1.0 includes an animated Nova login welcome, a first-run wizard, the XFCE taskbar, custom system tones, a larger Store with screenshot links and install progress, update and uninstall actions, and a refreshed Weather app with Fahrenheit, automatic approximate location, current/hourly/7-day forecasts, US alerts and a movable RainViewer radar. NetworkManager detects nearby Wi-Fi and reconnects to saved networks. Minecraft opens the official Linux launcher download page. Nova Store offers Sober from Flathub as an unofficial community Roblox client for x86-64 Linux; compatibility can change independently of Nova.
 
 The project website is in `docs/` and is intended for GitHub Pages.
 
@@ -40,19 +40,19 @@ ARM Chromebooks cannot run this image. Chromebook firmware and hardware vary. Ph
 
 ## Download and boot
 
-Get both 0.8 image parts and the checksum from the [0.8 release](https://github.com/discordweston-debug/Nova-Desktop/releases/tag/v0.8). The image is split to fit GitHub's release asset size limit.
+Get the current 1.0 image, checksum and Rufus guide from the [Nova GitHub releases page](https://github.com/discordweston-debug/Nova-Desktop/releases). The project website links to the same current release information.
 
 In PowerShell, in the folder containing the two parts, run
 
 ```powershell
-$output = [IO.File]::Create("Nova-Desktop-0.8.img")
+$output = [IO.File]::Create("Nova-Desktop-1.0.img")
 try {
-    foreach ($part in "Nova-Desktop-0.8.img.part1", "Nova-Desktop-0.8.img.part2") {
+    foreach ($part in "Nova-Desktop-1.0.img.part1", "Nova-Desktop-1.0.img.part2") {
         $input = [IO.File]::OpenRead((Join-Path (Get-Location) $part))
         try { $input.CopyTo($output) } finally { $input.Dispose() }
     }
 } finally { $output.Dispose() }
-Get-FileHash .\Nova-Desktop-0.8.img -Algorithm SHA256
+Get-FileHash .\Nova-Desktop-1.0.img -Algorithm SHA256
 ```
 
 Compare the hash with the release checksum. In Rufus select the reconstructed image and the correct USB stick. Choose raw/DD mode if prompted. Boot using your computer's compatible USB boot method.

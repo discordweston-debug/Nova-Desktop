@@ -107,6 +107,7 @@ GROUPS = {
         ("xgalaga", "XGalaga", "Play a classic space shooter"),
         ("minecraft-java", "Minecraft Java", "Official Linux launcher download; Java Edition"),
         ("roblox-web", "Roblox Website", "Open Roblox in your browser; Linux client unsupported"),
+        ("roblox-sober", "Roblox for Linux (Sober)", "Unofficial community Linux client from Flathub; x86-64"),
     ],
 }
 CATALOG = {package: (name, description, "applications-other")

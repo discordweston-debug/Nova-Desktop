@@ -1,11 +1,12 @@
 Nova Desktop 1.0
 ================
   Animated diamond welcome splash and Nova Setup first-run flow.
-  Branded login greeter, refined taskbar and custom startup and notification sounds.
+  Branded login greeter, restored XFCE base taskbar and custom startup and notification sounds.
   Nova Store includes package screenshots, install progress, updates and uninstall.
   Nova Weather defaults to Fahrenheit and approximate location; hourly and seven-day
   forecasts, US weather alerts and zoomable/movable live radar are included.
-  Minecraft opens its official Linux download; Roblox opens the web experience.
+  NetworkManager automatically detects Wi-Fi and reconnects to saved networks.
+  Nova Store offers Sober, an unofficial Flathub Linux Roblox client for x86-64.
 
 Nova Desktop 0.8
 ================

@@ -5,7 +5,7 @@ from tools_common import Base, Gtk
 class Window(Base):
     def __init__(self):
         super().__init__('Nova Welcome Center', 700, 560)
-        self.box.pack_start(Gtk.Label(label='Welcome to Nova Desktop 0.9', xalign=0), False, False, 4)
+        self.box.pack_start(Gtk.Label(label='Welcome to Nova Desktop 1.0', xalign=0), False, False, 4)
         self.box.pack_start(Gtk.Label(label='What’s new: Nova Setup 0.2, Compatibility Center, and a larger installable games catalog.', xalign=0), False, False, 6)
         self.box.pack_start(Gtk.Label(label='Useful tutorials', xalign=0), False, False, 4)
         for name, path in [('Setup and first steps', '/usr/share/nova/help/setup.md'), ('Nova Store and games', '/usr/share/nova/help/store.md'), ('Compatibility checks', '/usr/share/nova/help/compatibility.md')]:

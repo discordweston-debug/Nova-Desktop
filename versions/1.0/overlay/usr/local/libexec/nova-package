@@ -13,7 +13,16 @@ elif args == ["upgrade"]:
 elif len(args) == 2 and args[0] in ("install", "remove") and args[1] in CATALOG:
     if os.geteuid() != 0:
         raise SystemExit("Administrator access is required")
-    if args[0] == "install":
+    if args[1] == "roblox-sober":
+        if args[0] == "install":
+            subprocess.run(["/usr/bin/flatpak", "remote-add", "--system", "--if-not-exists",
+                            "flathub", "https://flathub.org/repo/flathub.flatpakrepo"], check=True)
+            command = ["/usr/bin/flatpak", "install", "--system", "--noninteractive", "-y",
+                       "flathub", "org.vinegarhq.Sober"]
+        else:
+            command = ["/usr/bin/flatpak", "uninstall", "--system", "--noninteractive", "-y",
+                       "org.vinegarhq.Sober"]
+    elif args[0] == "install":
         subprocess.run(["/usr/bin/apt-get", "update"], check=True)
         command = ["/usr/bin/apt-get", "-y", "install", args[1]]
     else:

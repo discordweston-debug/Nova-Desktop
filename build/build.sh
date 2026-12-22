@@ -39,7 +39,8 @@ chroot "$R" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-r
   freedoom crispy-doom python3-cairo python3-gi-cairo gir1.2-gtksource-4 \
   gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good gstreamer1.0-libav ristretto xarchiver pavucontrol evince \
-  gstreamer1.0-pulseaudio gstreamer1.0-alsa pulseaudio gstreamer1.0-x gstreamer1.0-gtk3 gstreamer1.0-tools thunderbird foliate network-manager-gnome lightdm-gtk-greeter
+  gstreamer1.0-pulseaudio gstreamer1.0-alsa pulseaudio gstreamer1.0-x gstreamer1.0-gtk3 gstreamer1.0-tools thunderbird foliate network-manager network-manager-gnome flatpak lightdm-gtk-greeter
+chroot "$R" systemctl enable NetworkManager.service
 curl -fL --retry 3 https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/b4514 -o "$WORK/llama.tar.gz"
 curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf?download=true' -o "$WORK/model.gguf"
 mkdir -p "$E/tmp/llama"

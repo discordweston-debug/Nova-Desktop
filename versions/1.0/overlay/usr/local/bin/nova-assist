@@ -105,7 +105,7 @@ def intent(text):
 
 class Assist(Gtk.Window):
     def __init__(self):
-        super().__init__(title="Nova Assist 0.8")
+        super().__init__(title="Nova Assist 1.0")
         self.set_default_size(670, 520)
         self.set_border_width(14)
         self.process = None

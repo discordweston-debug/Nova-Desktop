@@ -12,8 +12,13 @@ from gi.repository import Gtk, GLib
 def installed_packages():
     fmt = chr(36) + "{Package}\t" + chr(36) + "{Status}\n"
     result = subprocess.run(["dpkg-query", "-W", "-f=" + fmt], capture_output=True, text=True)
-    return {line.split("\t", 1)[0] for line in result.stdout.splitlines()
-            if line.endswith("\tinstall ok installed")}
+    installed = {line.split("\t", 1)[0] for line in result.stdout.splitlines()
+                 if line.endswith("\tinstall ok installed")}
+    flatpak = subprocess.run(["flatpak", "list", "--app", "--columns=application"],
+                             capture_output=True, text=True)
+    if "org.vinegarhq.Sober" in flatpak.stdout.splitlines():
+        installed.add("roblox-sober")
+    return installed
 
 class Store(Gtk.Window):
     def __init__(self):
@@ -61,7 +66,7 @@ class Store(Gtk.Window):
             labels.pack_start(heading, False, False, 0)
             labels.pack_start(Gtk.Label(label=description + " · " + GROUP[package], xalign=0), False, False, 0)
             line.pack_start(labels, True, True, 0)
-            screenshot = Gtk.Button(label="Screenshots")
+            screenshot = Gtk.Button(label="Flathub" if package == "roblox-sober" else "Screenshots")
             screenshot.connect("clicked", self.open_screenshots, package)
             line.pack_end(screenshot, False, False, 4)
             action = Gtk.Button()
@@ -99,7 +104,8 @@ class Store(Gtk.Window):
 
     def update_buttons(self):
         for package, button in self.rows.items():
-            button.set_label("Open" if package in ("minecraft-java", "roblox-web") else
+            button.set_label("Open" if package in ("minecraft-java", "roblox-web") or
+                             (package == "roblox-sober" and package in self.present) else
                              "Remove" if package in self.present else "Install")
             button.set_sensitive(not self.busy)
         self.list.invalidate_filter()
@@ -113,6 +119,9 @@ class Store(Gtk.Window):
             webbrowser.open("https://www.roblox.com/")
             self.status.set_text("Opened Roblox in the browser. Roblox does not support Linux game clients.")
             return
+        if package == "roblox-sober" and package in self.present:
+            subprocess.Popen(["flatpak", "run", "org.vinegarhq.Sober"])
+            return
         operation = "remove" if package in self.present else "install"
         dialog = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.QUESTION,
             buttons=Gtk.ButtonsType.OK_CANCEL, text=operation.title() + " " + CATALOG[package][0] + "?")
@@ -122,7 +131,9 @@ class Store(Gtk.Window):
             self.run_action([operation, package])
 
     def open_screenshots(self, _, package):
-        webbrowser.open("https://screenshots.debian.net/package/" + package)
+        url = ("https://flathub.org/en/apps/org.vinegarhq.Sober" if package == "roblox-sober"
+               else "https://screenshots.debian.net/package/" + package)
+        webbrowser.open(url)
 
     def run_action(self, args):
         if self.busy:

@@ -11,9 +11,9 @@ Nova Desktop 1.0
 
 Nova Desktop 1.0 update
 =======================
-  Fixed XFCE taskbar plugin configuration and added a system-wide panel default so labeled app windows appear as taskbar buttons.
-  Nova Settings opens working display, sound, keyboard, network and appearance controls.
-  Nova Updates checks the latest published GitHub release and links to release downloads.
+  Restored the XFCE panel supplied by the base desktop; NetworkManager starts automatically to detect Wi-Fi networks.
+  Nova Store offers Sober, an unofficial Flathub Linux client for Roblox, with install, open and uninstall support.
+  The project website now describes the current 1.0 release and update.
 
 Nova Desktop 0.9 (testing)
 ==========================
