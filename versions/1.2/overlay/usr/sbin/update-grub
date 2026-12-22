@@ -1,0 +1,4 @@
+#!/bin/sh
+# calamares-settings-debian calls update-grub after grub-install. Debian 13's
+# grub-common package provides grub-mkconfig but no longer ships update-grub.
+exec /usr/sbin/grub-mkconfig -o /boot/grub/grub.cfg "$@"

@@ -40,7 +40,7 @@ chroot "$R" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-r
   gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gstreamer1.0-plugins-base \
   gstreamer1.0-plugins-good gstreamer1.0-libav ristretto xarchiver pavucontrol evince \
   gstreamer1.0-pulseaudio gstreamer1.0-alsa pulseaudio gstreamer1.0-x gstreamer1.0-gtk3 gstreamer1.0-tools thunderbird foliate network-manager network-manager-gnome flatpak lightdm-gtk-greeter \
-  calamares calamares-settings-debian grub-pc-bin grub-efi-amd64-bin efibootmgr dosfstools e2fsprogs btrfs-progs xfsprogs ntfs-3g qt5-image-formats-plugins librsvg2-bin sudo x11-xserver-utils
+  calamares calamares-settings-debian grub-common grub-pc-bin grub-efi-amd64-bin efibootmgr dosfstools e2fsprogs btrfs-progs xfsprogs ntfs-3g qt5-image-formats-plugins librsvg2-bin sudo x11-xserver-utils
 # Keep sudo explicitly selected so Calamares' later apt autoremove cannot
 # remove the privilege tool while cleaning live-session packages.
 chroot "$R" apt-mark manual sudo
@@ -56,6 +56,7 @@ chroot "$E" cmake --build /tmp/llama/build --target llama-server -j 4
 for version in 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.2; do
   cp -R "$ROOTDIR/versions/$version/overlay/." "$R/"
 done
+chmod 755 "$R/usr/sbin/update-grub"
 mkdir -p "$R/etc/calamares/branding/nova"
 cp -Rn "$R/etc/calamares/branding/debian/." "$R/etc/calamares/branding/nova/"
 cp "$ROOTDIR/versions/1.2/overlay/etc/calamares/branding/nova/branding.desc" "$R/etc/calamares/branding/nova/branding.desc"
