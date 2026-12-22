@@ -42,18 +42,7 @@ ARM Chromebooks cannot run this image. Chromebook firmware and hardware vary. Ph
 
 Get the current 1.2 image, checksum and Rufus guide from the [Nova GitHub releases page](https://github.com/discordweston-debug/Nova-Desktop/releases). The project website links to the same current release information.
 
-In PowerShell, in the folder containing the two parts, run
-
-```powershell
-$output = [IO.File]::Create("Nova-Desktop-1.2.img")
-try {
-    foreach ($part in "Nova-Desktop-1.2.img.part1", "Nova-Desktop-1.2.img.part2") {
-        $input = [IO.File]::OpenRead((Join-Path (Get-Location) $part))
-        try { $input.CopyTo($output) } finally { $input.Dispose() }
-    }
-} finally { $output.Dispose() }
-Get-FileHash .\Nova-Desktop-1.2.img -Algorithm SHA256
-```
+Download both `.bin` parts and `Nova-Desktop-1.2-Join.cmd` from the release into one folder. Run the join script there. It creates `Nova-Desktop-1.2.img` and prints its SHA-256 hash.
 
 Compare the hash with the release checksum. In Rufus select the reconstructed image and the correct USB stick. Choose raw/DD mode if prompted. Boot using your computer's compatible USB boot method.
 
