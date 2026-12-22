@@ -2,7 +2,7 @@
 Type=Application
 Name=Nova Settings
 Comment=Configure display, sound, keyboard and desktop preferences
-Exec=xfce4-settings-manager
+Exec=/usr/local/bin/nova-settings
 Icon=preferences-system
 Categories=Settings;DesktopSettings;
 StartupNotify=true

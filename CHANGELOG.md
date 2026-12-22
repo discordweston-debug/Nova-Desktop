@@ -11,8 +11,8 @@ Nova Desktop 1.0
 
 Nova Desktop 1.0 update
 =======================
-  XFCE taskbar lists labeled windows from all workspaces and keeps separate app buttons.
-  Nova Settings opens the desktop display, sound, keyboard and appearance controls.
+  Fixed XFCE taskbar plugin configuration and added a system-wide panel default so labeled app windows appear as taskbar buttons.
+  Nova Settings opens working display, sound, keyboard, network and appearance controls.
   Nova Updates checks the latest published GitHub release and links to release downloads.
 
 Nova Desktop 0.9 (testing)

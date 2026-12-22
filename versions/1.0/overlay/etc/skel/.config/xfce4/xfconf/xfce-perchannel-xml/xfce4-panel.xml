@@ -13,16 +13,15 @@
   </property>
   <property name="plugins" type="empty">
     <property name="plugin-1" type="string" value="applicationsmenu"/>
-    <property name="plugin-2" type="string" value="tasklist"/>
+    <property name="plugin-2" type="string" value="tasklist">
+      <property name="show-labels" type="bool" value="true"/>
+      <property name="grouping" type="uint" value="0"/>
+      <property name="flat-buttons" type="bool" value="false"/>
+      <property name="include-all-workspaces" type="bool" value="true"/>
+      <property name="show-wireframes" type="bool" value="true"/>
+    </property>
     <property name="plugin-3" type="string" value="separator"/>
     <property name="plugin-4" type="string" value="systray"/>
     <property name="plugin-5" type="string" value="clock"/>
-  </property>
-  <property name="plugin-2" type="empty">
-    <property name="show-labels" type="bool" value="true"/>
-    <property name="grouping" type="uint" value="0"/>
-    <property name="flat-buttons" type="bool" value="false"/>
-    <property name="include-all-workspaces" type="bool" value="true"/>
-    <property name="show-wireframes" type="bool" value="true"/>
   </property>
 </channel>

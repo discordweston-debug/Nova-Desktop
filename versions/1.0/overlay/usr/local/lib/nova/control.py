@@ -6,7 +6,7 @@ ENTRIES = [("Compatibility Center", ["compatibility"]), ("Welcome Center", ["wel
     ("Photos", ["photos"]), ("PDF", ["pdf"]), ("Voice", ["voice"]), ("Clock", ["clock"]),
     ("Calendar", ["calendar"]), ("Transfer", ["transfer"]),
     ("Backup", ["backup"]), ("Devices", ["devices"]), ("History", ["history"]), ("Clipboard", ["clipboard"]),
-    ("Settings", ["xfce4-settings-manager"]), ("Nova Updates", ["/usr/local/bin/nova-github-updates"]),
+    ("Settings", ["/usr/local/bin/nova-settings"]), ("Nova Updates", ["/usr/local/bin/nova-github-updates"]),
     ("Appearance", ["/usr/local/bin/nova-setup"]), ("Nova Store", ["/usr/local/bin/nova-store"]),
     ("Nova Assist", ["/usr/local/bin/nova-assist"]), ("About Nova", ["/usr/local/bin/nova-about"]),
     ("Boot Manager", ["boot"]), ("Recovery", ["recovery"]), ("Update Manager", ["update-manager"]),
