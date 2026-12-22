@@ -1,3 +1,8 @@
+Nova Desktop 1.2
+================
+  Added a Nova-branded Calamares installer with guided partitioning, user setup and BIOS/UEFI GRUB installation.
+  Nova Setup opens the installer from the live session and remains a desktop setup app after installation.
+
 Nova Desktop 1.0
 ===============
   First full release. Animated diamond startup welcome and first-run setup.

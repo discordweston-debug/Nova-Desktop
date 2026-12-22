@@ -1,3 +1,3 @@
 # Nova Store
 
-Search or browse the curated Debian app list by category. Select an app to install it from the configured Debian repositories. Installed apps can be removed from the Installed view. Availability depends on network access and the configured repositories. Nova 0.9 includes 61 catalog entries, including 26 games.
+Search or browse the curated app list by category. Select an app to install it from the configured Debian repositories or Flathub. Installed apps can be opened or removed from the Installed view. Availability depends on network access and the configured repositories. Nova Store includes Sober, an unofficial community Roblox client for x86-64 Linux.

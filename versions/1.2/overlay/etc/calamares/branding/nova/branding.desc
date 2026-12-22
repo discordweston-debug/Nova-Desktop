@@ -1,0 +1,36 @@
+componentName: nova
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 920px,680px
+windowPlacement: center
+
+strings:
+    productName: Nova Desktop
+    shortProductName: Nova
+    version: 1.2
+    shortVersion: 1.2
+    versionedName: Nova Desktop 1.2
+    shortVersionedName: Nova 1.2
+    bootloaderEntryName: Nova Desktop
+    productUrl: https://discordweston-debug.github.io/Nova-Desktop/
+    supportUrl: https://github.com/discordweston-debug/Nova-Desktop/issues
+    knownIssuesUrl: https://github.com/discordweston-debug/Nova-Desktop/issues
+    releaseNotesUrl: https://github.com/discordweston-debug/Nova-Desktop/blob/main/CHANGELOG.md
+    donateUrl: https://github.com/discordweston-debug/Nova-Desktop
+
+images:
+    productLogo: nova-mark.png
+    productIcon: nova-mark.png
+    productWelcome: nova-mark.png
+
+slideshow: show.qml
+
+sidebar: widget
+navigation: widget
+
+style:
+    SidebarBackground: "#15243a"
+    SidebarText: "#e8eff8"
+    SidebarTextCurrent: "#ffffff"
+    SidebarBackgroundCurrent: "#305a78"

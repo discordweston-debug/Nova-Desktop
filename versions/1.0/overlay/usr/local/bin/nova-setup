@@ -141,7 +141,9 @@ class Setup(Gtk.Window):
         self.connect("destroy", Gtk.main_quit)
         self.state = load_state()
         self.startup = startup
-        self.installable = live_session() and bool(shutil.which("calamares"))
+        self.installable = (live_session() and bool(shutil.which("calamares-install-debian"))
+                            and Path("/etc/calamares/settings.conf").is_file()
+                            and Path("/etc/calamares/modules/unpackfs.conf").is_file())
         self.stack = Gtk.Stack()
         self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
         self.add(self.stack)
@@ -189,7 +191,7 @@ class Setup(Gtk.Window):
         box.pack_start(self.button("Open Nova Welcome Center", self.open_welcome), False, False, 0)
         box.pack_start(self.button("Skip setup", lambda _: self.destroy()), False, False, 0)
         if self.installable:
-            box.pack_start(self.button("Open system installer", self.install), False, False, 0)
+            box.pack_start(self.button("Install Nova Desktop", self.install, True), False, False, 0)
         self.stack.add_named(box, "welcome")
 
     def make_appearance(self):
@@ -343,7 +345,7 @@ class Setup(Gtk.Window):
 
     def install(self, _):
         try:
-            subprocess.Popen(["pkexec", "calamares"])
+            subprocess.Popen(["/usr/bin/calamares-install-debian"])
         except OSError as error:
             dialog = Gtk.MessageDialog(transient_for=self, modal=True,
                                        message_type=Gtk.MessageType.ERROR,

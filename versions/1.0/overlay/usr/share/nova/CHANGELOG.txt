@@ -1,6 +1,7 @@
-Nova Desktop 1.0
+Nova Desktop 1.2
 ================
-  Animated diamond welcome splash and Nova Setup first-run flow.
+  Nova-branded Calamares live installer for guided partitioning, accounts and BIOS/UEFI GRUB installation.
+  Animated diamond welcome splash, Nova Setup first-run flow and the familiar XFCE taskbar.
   Branded login greeter, restored XFCE base taskbar and custom startup and notification sounds.
   Nova Store includes package screenshots, install progress, updates and uninstall.
   Nova Weather defaults to Fahrenheit and approximate location; hourly and seven-day
