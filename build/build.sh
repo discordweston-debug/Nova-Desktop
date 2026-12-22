@@ -41,6 +41,9 @@ chroot "$R" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-r
   gstreamer1.0-plugins-good gstreamer1.0-libav ristretto xarchiver pavucontrol evince \
   gstreamer1.0-pulseaudio gstreamer1.0-alsa pulseaudio gstreamer1.0-x gstreamer1.0-gtk3 gstreamer1.0-tools thunderbird foliate network-manager network-manager-gnome flatpak lightdm-gtk-greeter \
   calamares calamares-settings-debian grub-pc-bin grub-efi-amd64-bin efibootmgr dosfstools e2fsprogs btrfs-progs xfsprogs ntfs-3g qt5-image-formats-plugins librsvg2-bin sudo x11-xserver-utils
+# Keep sudo explicitly selected so Calamares' later apt autoremove cannot
+# remove the privilege tool while cleaning live-session packages.
+chroot "$R" apt-mark manual sudo
 chroot "$R" systemctl enable NetworkManager.service
 curl -fL --retry 3 https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/b4514 -o "$WORK/llama.tar.gz"
 curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf?download=true' -o "$WORK/model.gguf"
