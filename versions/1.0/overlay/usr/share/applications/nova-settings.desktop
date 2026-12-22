@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Settings
+Comment=Configure display, sound, keyboard and desktop preferences
+Exec=xfce4-settings-manager
+Icon=preferences-system
+Categories=Settings;DesktopSettings;
+StartupNotify=true

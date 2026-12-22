@@ -1,0 +1,45 @@
+#!/usr/bin/python3
+import json
+import subprocess
+import sys
+import urllib.request
+sys.path.insert(0, "/usr/local/lib/nova")
+from tools_common import Gtk
+
+API = "https://api.github.com/repos/discordweston-debug/Nova-Desktop/releases/latest"
+URL = "https://github.com/discordweston-debug/Nova-Desktop/releases"
+
+class Updates(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="Nova Updates")
+        self.set_default_size(480, 230)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, margin=22)
+        self.add(box)
+        title = Gtk.Label()
+        title.set_markup("<span size='x-large' weight='bold'>Nova Updates</span>")
+        box.pack_start(title, False, False, 0)
+        self.status = Gtk.Label(label="Check GitHub for the latest Nova release.", wrap=True)
+        box.pack_start(self.status, True, True, 0)
+        row = Gtk.Box(spacing=8)
+        box.pack_start(row, False, False, 0)
+        check = Gtk.Button(label="Check GitHub")
+        check.connect("clicked", self.check)
+        row.pack_start(check, True, True, 0)
+        open_page = Gtk.Button(label="Open releases")
+        open_page.connect("clicked", lambda *_: subprocess.Popen(["xdg-open", URL]))
+        row.pack_start(open_page, True, True, 0)
+
+    def check(self, *_):
+        try:
+            request = urllib.request.Request(API, headers={"User-Agent": "Nova-Desktop"})
+            with urllib.request.urlopen(request, timeout=8) as response:
+                release = json.load(response)
+            self.status.set_text("Latest GitHub release: " + release.get("tag_name", "unknown") +
+                                 "\n" + release.get("html_url", URL))
+        except Exception as error:
+            self.status.set_text("Could not check GitHub right now. Open releases to check manually.\n" + str(error))
+
+app = Updates()
+app.connect("destroy", Gtk.main_quit)
+app.show_all()
+Gtk.main()

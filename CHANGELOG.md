@@ -9,6 +9,12 @@ Nova Desktop 1.0
   Store links to the official Minecraft Java launcher download and Roblox website.
   Project site prepared in docs/ for GitHub Pages.
 
+Nova Desktop 1.0 update
+=======================
+  XFCE taskbar lists labeled windows from all workspaces and keeps separate app buttons.
+  Nova Settings opens the desktop display, sound, keyboard and appearance controls.
+  Nova Updates checks the latest published GitHub release and links to release downloads.
+
 Nova Desktop 0.9 (testing)
 ==========================
   Nova Setup 0.2 guides welcome, theme, display, user preferences and network setup.

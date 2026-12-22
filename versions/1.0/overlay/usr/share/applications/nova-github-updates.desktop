@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Updates
+Comment=Check Nova releases on GitHub
+Exec=/usr/local/bin/nova-github-updates
+Icon=system-software-update
+Categories=Settings;System;
+StartupNotify=true
