@@ -2,6 +2,12 @@
 
 Nova Desktop is a Linux-based live desktop created by Weston Hyde with help from OpenAI Codex. It combines Debian 13, Xfce, a Nova application collection and a local AI assistant.
 
+## Version 1.0 (full release)
+
+Nova 1.0 includes an animated Nova login welcome, a first-run wizard, a polished desktop panel, custom system tones, a larger Store with screenshot links and install progress, update and uninstall actions, and a refreshed Weather app with Fahrenheit, automatic approximate location, current/hourly/7-day forecasts, US alerts and a movable RainViewer radar. Minecraft opens the official Linux launcher download page. Roblox opens its website because Linux game clients are not supported.
+
+The project website is in `docs/` and is intended for GitHub Pages.
+
 ## Version 0.9 (testing)
 
 Nova Setup 0.2 guides first boot through welcome, theme selection, display settings, user preferences and network setup. Nova Compatibility Center checks RAM, CPU architecture, storage, resolution, network and graphics/audio devices. Nova Welcome Center shows release notes, tutorials, app shortcuts and documentation. Nova Store now lists 61 curated Debian applications, including 26 games.

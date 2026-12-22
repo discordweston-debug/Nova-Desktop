@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+import sys
+sys.path.insert(0, "/usr/local/lib/nova")
+from sound_settings import read
+import gi
+gi.require_version("Gst", "1.0")
+from gi.repository import Gst
+from pathlib import Path
+if len(sys.argv) != 2 or sys.argv[1] not in ("startup", "notification"):
+    raise SystemExit(1)
+path = read().get(sys.argv[1]) or ("/usr/share/sounds/Nova/" + sys.argv[1] + ".wav")
+if not isinstance(path, str) or not Path(path).is_file():
+    raise SystemExit(0)
+Gst.init(None)
+player = Gst.ElementFactory.make("playbin", None)
+if not player:
+    raise SystemExit(1)
+player.set_property("uri", Gst.filename_to_uri(path))
+player.set_state(Gst.State.PLAYING)
+bus = player.get_bus()
+bus.timed_pop_filtered(120 * Gst.SECOND, Gst.MessageType.EOS | Gst.MessageType.ERROR)
+player.set_state(Gst.State.NULL)

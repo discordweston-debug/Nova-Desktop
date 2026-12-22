@@ -1,0 +1,171 @@
+#!/usr/bin/python3
+import subprocess
+import sys
+import threading
+import webbrowser
+sys.path.insert(0, "/usr/local/lib/nova")
+from catalog import CATALOG, GROUP, GROUPS
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, GLib
+
+def installed_packages():
+    fmt = chr(36) + "{Package}\t" + chr(36) + "{Status}\n"
+    result = subprocess.run(["dpkg-query", "-W", "-f=" + fmt], capture_output=True, text=True)
+    return {line.split("\t", 1)[0] for line in result.stdout.splitlines()
+            if line.endswith("\tinstall ok installed")}
+
+class Store(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="Nova Store")
+        self.set_default_size(800, 590)
+        self.set_border_width(16)
+        self.busy = False
+        self.present = installed_packages()
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.add(box)
+        title = Gtk.Label(xalign=0)
+        title.set_markup("<span size='xx-large' weight='bold'>Nova Store</span>")
+        box.pack_start(title, False, False, 0)
+        box.pack_start(Gtk.Label(label=f"Browse and install {len(CATALOG)} apps, including {len(GROUPS['Games'])} games. Select Screenshots for app previews.", xalign=0), False, False, 0)
+        controls = Gtk.Box(spacing=8)
+        self.search = Gtk.SearchEntry(placeholder_text="Search apps")
+        self.search.connect("search-changed", self.filter)
+        controls.pack_start(self.search, True, True, 0)
+        self.category = Gtk.ComboBoxText()
+        for name in ["All categories", *GROUPS]:
+            self.category.append_text(name)
+        self.category.set_active(0)
+        self.category.connect("changed", self.filter)
+        controls.pack_start(self.category, False, False, 0)
+        self.only = Gtk.CheckButton(label="Installed")
+        self.only.connect("toggled", self.filter)
+        controls.pack_start(self.only, False, False, 0)
+        box.pack_start(controls, False, False, 0)
+        self.list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
+        self.list.set_filter_func(self.matches)
+        self.rows = {}
+        scroll = Gtk.ScrolledWindow()
+        scroll.add(self.list)
+        box.pack_start(scroll, True, True, 0)
+        for package, (name, description, _) in CATALOG.items():
+            item = Gtk.ListBoxRow()
+            item.package = package
+            line = Gtk.Box(spacing=12)
+            line.set_border_width(10)
+            item.add(line)
+            line.pack_start(Gtk.Image.new_from_icon_name("applications-other", Gtk.IconSize.DIALOG), False, False, 0)
+            labels = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=3)
+            heading = Gtk.Label(xalign=0)
+            heading.set_markup("<b>" + GLib.markup_escape_text(name) + "</b>")
+            labels.pack_start(heading, False, False, 0)
+            labels.pack_start(Gtk.Label(label=description + " · " + GROUP[package], xalign=0), False, False, 0)
+            line.pack_start(labels, True, True, 0)
+            screenshot = Gtk.Button(label="Screenshots")
+            screenshot.connect("clicked", self.open_screenshots, package)
+            line.pack_end(screenshot, False, False, 4)
+            action = Gtk.Button()
+            action.connect("clicked", self.action, package)
+            line.pack_end(action, False, False, 0)
+            self.rows[package] = action
+            self.list.add(item)
+        self.status = Gtk.Label(label="Internet and administrator approval may be needed.", xalign=0, wrap=True)
+        self.progress = Gtk.ProgressBar(show_text=True)
+        self.progress.set_no_show_all(True)
+        box.pack_start(self.progress, False, False, 0)
+        box.pack_start(self.status, False, False, 0)
+        actions = Gtk.Box(spacing=8)
+        self.refresh = Gtk.Button(label="Refresh app lists")
+        self.refresh.connect("clicked", lambda _: self.run_action(["refresh"]))
+        actions.pack_start(self.refresh, False, False, 0)
+        self.upgrade = Gtk.Button(label="Update installed apps")
+        self.upgrade.connect("clicked", lambda _: self.run_action(["upgrade"]))
+        actions.pack_start(self.upgrade, False, False, 0)
+        box.pack_start(actions, False, False, 0)
+        self.update_buttons()
+        self.show_all()
+
+    def matches(self, item):
+        package = item.package
+        name, description, _ = CATALOG[package]
+        query = self.search.get_text().strip().lower()
+        category = self.category.get_active_text()
+        return (query in (package + " " + name + " " + description).lower()
+                and (category == "All categories" or category == GROUP[package])
+                and (not self.only.get_active() or package in self.present))
+
+    def filter(self, *_):
+        self.list.invalidate_filter()
+
+    def update_buttons(self):
+        for package, button in self.rows.items():
+            button.set_label("Open" if package in ("minecraft-java", "roblox-web") else
+                             "Remove" if package in self.present else "Install")
+            button.set_sensitive(not self.busy)
+        self.list.invalidate_filter()
+
+    def action(self, _, package):
+        if package == "minecraft-java":
+            webbrowser.open("https://www.minecraft.net/en-us/download")
+            self.status.set_text("Opened the official Minecraft Launcher download page. Linux supports Java Edition.")
+            return
+        if package == "roblox-web":
+            webbrowser.open("https://www.roblox.com/")
+            self.status.set_text("Opened Roblox in the browser. Roblox does not support Linux game clients.")
+            return
+        operation = "remove" if package in self.present else "install"
+        dialog = Gtk.MessageDialog(transient_for=self, modal=True, message_type=Gtk.MessageType.QUESTION,
+            buttons=Gtk.ButtonsType.OK_CANCEL, text=operation.title() + " " + CATALOG[package][0] + "?")
+        result = dialog.run()
+        dialog.destroy()
+        if result == Gtk.ResponseType.OK:
+            self.run_action([operation, package])
+
+    def open_screenshots(self, _, package):
+        webbrowser.open("https://screenshots.debian.net/package/" + package)
+
+    def run_action(self, args):
+        if self.busy:
+            return
+        self.busy = True
+        self.refresh.set_sensitive(False)
+        self.upgrade.set_sensitive(False)
+        self.progress.show()
+        self.progress.set_text("Working…")
+        self.pulse_timer = GLib.timeout_add(120, self.pulse)
+        self.update_buttons()
+        self.status.set_text("Working. Complete the administrator prompt if shown.")
+        def worker():
+            try:
+                can_sudo = subprocess.run(["sudo", "-n", "true"], capture_output=True).returncode == 0
+                prefix = ["sudo", "-n"] if can_sudo else ["pkexec"]
+                result = subprocess.run([*prefix, "/usr/local/libexec/nova-package", *args],
+                                        capture_output=True, text=True)
+                message = "Done." if result.returncode == 0 else (
+                    "Action failed or was canceled. " + (result.stderr or result.stdout)[-400:])
+                present = installed_packages()
+            except OSError as error:
+                message, present = str(error), self.present
+            GLib.idle_add(self.finished, message, present)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def finished(self, message, present):
+        self.busy = False
+        self.present = present
+        self.status.set_text(message)
+        self.refresh.set_sensitive(True)
+        self.upgrade.set_sensitive(True)
+        self.progress.hide()
+        if getattr(self, "pulse_timer", None):
+            GLib.source_remove(self.pulse_timer)
+        self.update_buttons()
+        return False
+
+    def pulse(self):
+        if self.busy:
+            self.progress.pulse()
+            return True
+        return False
+
+Store()
+Gtk.main()

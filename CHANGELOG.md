@@ -1,3 +1,14 @@
+Nova Desktop 1.0
+===============
+  First full release. Animated diamond startup welcome and first-run setup.
+  Polished XFCE panel and branded LightDM greeter.
+  Custom Nova startup and notification sound theme with user-selected overrides.
+  Nova Store adds app screenshot links, install progress, upgrades and uninstall.
+  Nova Weather uses Fahrenheit by default, approximate IP location, current/hourly/
+  seven-day forecasts, US alerts and movable/zoomable RainViewer radar tiles.
+  Store links to the official Minecraft Java launcher download and Roblox website.
+  Project site prepared in docs/ for GitHub Pages.
+
 Nova Desktop 0.9 (testing)
 ==========================
   Nova Setup 0.2 guides welcome, theme, display, user preferences and network setup.

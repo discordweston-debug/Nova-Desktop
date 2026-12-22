@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova First Run and Welcome
+Comment=Open Nova Setup for first time configuration
+Exec=/usr/local/bin/nova-setup --startup
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

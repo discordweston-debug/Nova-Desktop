@@ -1,0 +1,26 @@
+#!/usr/bin/python3
+import os
+import subprocess
+import sys
+sys.path.insert(0, "/usr/local/lib/nova")
+from catalog import CATALOG
+
+args = sys.argv[1:]
+if args == ["refresh"]:
+    command = ["/usr/bin/apt-get", "update"]
+elif args == ["upgrade"]:
+    command = ["/usr/bin/apt-get", "-y", "upgrade"]
+elif len(args) == 2 and args[0] in ("install", "remove") and args[1] in CATALOG:
+    if os.geteuid() != 0:
+        raise SystemExit("Administrator access is required")
+    if args[0] == "install":
+        subprocess.run(["/usr/bin/apt-get", "update"], check=True)
+        command = ["/usr/bin/apt-get", "-y", "install", args[1]]
+    else:
+        command = ["/usr/bin/apt-get", "-y", "remove", args[1]]
+else:
+    raise SystemExit("Unknown catalog action")
+if os.geteuid() != 0:
+    raise SystemExit("Administrator access is required")
+os.environ["DEBIAN_FRONTEND"] = "noninteractive"
+os.execv(command[0], command)

@@ -1,0 +1,28 @@
+#!/usr/bin/python3
+import platform
+import gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk
+
+window = Gtk.Window(title="About Nova Desktop")
+window.set_default_size(420, 310)
+window.set_border_width(24)
+window.connect("destroy", Gtk.main_quit)
+box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+window.add(box)
+logo = Gtk.Image.new_from_file("/usr/share/nova/nova-mark.svg")
+box.pack_start(logo, False, False, 0)
+title = Gtk.Label()
+title.set_markup("<span size='xx-large' weight='bold'>Nova Desktop 1.0</span>")
+box.pack_start(title, False, False, 0)
+box.pack_start(Gtk.Label(label="Nova Desktop · Linux edition"), False, False, 0)
+box.pack_start(Gtk.Separator(), False, False, 0)
+box.pack_start(Gtk.Label(label="Created by Weston Hyde"), False, False, 0)
+box.pack_start(Gtk.Label(label="With help from OpenAI Codex"), False, False, 0)
+box.pack_start(Gtk.Label(label="Debian 13 · Xfce desktop"), False, False, 0)
+box.pack_start(Gtk.Label(label="Kernel " + platform.release()), False, False, 0)
+close = Gtk.Button(label="Close")
+close.connect("clicked", lambda _: window.destroy())
+box.pack_end(close, False, False, 0)
+window.show_all()
+Gtk.main()

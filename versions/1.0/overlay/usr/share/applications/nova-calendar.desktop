@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Calendar
+Exec=/usr/local/bin/nova-tools calendar
+Icon=/usr/share/nova/icons/calendar.svg
+Categories=Office;Calendar;
+Terminal=false

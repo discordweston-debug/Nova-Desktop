@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Voice
+Exec=/usr/local/bin/nova-tools voice
+Icon=/usr/share/nova/icons/voice.svg
+Categories=AudioVideo;Audio;
+Terminal=false

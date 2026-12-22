@@ -1,0 +1,7 @@
+[Sound Theme]
+Name=Nova
+Inherits=freedesktop
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Nova Photos
+Exec=/usr/local/bin/nova-tools photos
+Icon=/usr/share/nova/icons/photos.svg
+Categories=Graphics;Viewer;
+Terminal=false
