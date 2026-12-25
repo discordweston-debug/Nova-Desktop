@@ -1,0 +1,33 @@
+
+name: Prepare Nova Desktop for UTM SE
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download image parts
+        run: |
+          base="https://github.com/discordweston-debug/Nova-Desktop/releases/download/v0.8"
+          curl -L "$base/Nova-Desktop-0.8.img.part1" -o part1
+          curl -L "$base/Nova-Desktop-0.8.img.part2" -o part2
+          curl -L "$base/Nova-Desktop-0.8.sha256.txt" -o checksum
+
+      - name: Combine and verify
+        run: |
+          cat part1 part2 > Nova-Desktop-0.8.img
+          expected=$(awk 'NR==1 {print $1}' checksum)
+          actual=$(sha256sum Nova-Desktop-0.8.img | awk '{print $1}')
+          test "$expected" = "$actual"
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nova-Desktop-UTM
+          path: Nova-Desktop-0.8.img
+          compression-level: 0
